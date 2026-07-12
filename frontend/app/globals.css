@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ChaosNet — Global Intelligence terminal. Near-monochrome, black canvas,
+   green/red semantics only, generous negative space. */
+:root {
+  --bg: #000000;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --text: #f5f5f5;
+  --text-2: #8b8b8b;
+  --text-3: #5a5a5a;
+  --up: #16c60c;
+  --down: #ff4d4f;
+  --accent: #22e06a; /* terminal green — sim state, live controls */
+  --warn: #f5a623; /* degraded / offline / replay */
+  --map-stroke: rgba(255, 255, 255, 0.18);
+  --arc: rgba(255, 255, 255, 0.12);
+}
+
+html,
+body {
+  height: 100%;
+  background: #000000;
+  color: var(--text);
+  overflow: hidden; /* fixed full-viewport terminal — no page scroll */
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px; /* sharp workstation chrome, not web-app cards */
+}
+
+:focus-visible {
+  outline: 1px solid rgba(34, 224, 106, 0.6);
+  outline-offset: 1px;
+}
+
+.section-title {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+
+/* Thin custom scrollbars inside panels (feeds, tables). */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+.node-pulse {
+  animation: node-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.live-dot {
+  animation: live-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes post-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.post-enter {
+  animation: post-enter 0.35s ease-out;
+}
+
+::selection {
+  background: rgba(22, 198, 12, 0.3);
+}
+
+/* --- Boot terminal --- */
+.term-green {
+  color: #22e06a;
+  text-shadow: 0 0 6px rgba(34, 224, 106, 0.45);
+}
+.term-bright {
+  color: #7dffb0;
+  text-shadow: 0 0 8px rgba(125, 255, 176, 0.6);
+}
+.term-input {
+  color: #7dffb0;
+  caret-color: #22e06a;
+  text-shadow: 0 0 6px rgba(125, 255, 176, 0.5);
+}
+.term-input::placeholder {
+  color: rgba(34, 224, 106, 0.35);
+  text-shadow: none;
+}
+@keyframes term-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.term-cursor {
+  color: #22e06a;
+  animation: term-blink 1s steps(1) infinite;
+}
+/* Faint CRT scanlines + vignette over the boot screen. */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 20, 8, 0.25) 3px,
+    rgba(0, 20, 8, 0.25) 3px
+  );
+  mix-blend-mode: multiply;
+}
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-pulse,
+  .live-dot,
+  .post-enter,
+  .term-cursor {
+    animation: none;
+  }
+}
